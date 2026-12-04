@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>WFC Spot – Reservasi Co-Working &amp; Kafe</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- font -->
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">CAFE?<span>YUK</span></div>
+        <button class="ghost" id="theme">🌓 Tema</button>
+      </header>
+
+      <section class="hero">
+        <h1>Cek meja, colokan &amp; Wi-Fi sebelum berangkat.</h1>
+        <p>
+          Pilih jam dan durasi, lihat denah langsung, lalu amankan meja
+          favoritmu untuk ngerjain tugas atau project freelance.
+        </p>
+        <div class="stats">
+          <div class="stat"><b id="sFree">0</b>meja kosong</div>
+          <div class="stat"><b id="sPlug">0</b>colokan tersedia</div>
+          <div class="stat"><b id="sWifi">0</b>Mbps Wi-Fi tertinggi</div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <main class="card">
+          <h2>Denah Interaktif</h2>
+          <div class="filters">
+            <div>
+              <label for="start">Jam datang</label
+              ><select id="start"></select>
+            </div>
+            <div>
+              <label>Durasi paket</label>
+              <div class="chips" id="durs"></div>
+            </div>
+            <div>
+              <label>Min. colokan: <b id="plugV">0</b></label
+              ><input type="range" id="plug" min="0" max="6" value="0" />
+            </div>
+            <div>
+              <label>Min. Wi-Fi: <b id="wifiV">0</b> Mbps</label
+              ><input
+                type="range"
+                id="wifi"
+                min="0"
+                max="120"
+                step="10"
+                value="0"
+              />
+            </div>
+          </div>
+          <div class="floor" id="floor"></div>
+          <div class="legend">
+            <span
+              ><i
+                style="background: var(--freebg); border-color: var(--free)"
+              ></i
+              >Kosong</span
+            ><span
+              ><i
+                style="background: var(--busybg); border-color: var(--busy)"
+              ></i
+              >Terisi</span
+            ><span><i style="border-color: var(--ac)"></i>Dipilih</span
+            ><span>Meja pudar = tidak sesuai filter</span>
+          </div>
+        </main>
+
+        <aside class="side">
+          <section class="card" id="detail">
+            <h2>📍 Detail Meja</h2>
+            <div class="empty">
+              Ketuk meja hijau di denah untuk melihat fasilitasnya.
+            </div>
+          </section>
+          <section class="card">
+            <h2>💸 Kalkulator Tarif</h2>
+            <div id="calc"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,6 +1,5 @@
 // logika java script
 
-
 var T = [
   { id: "W1", z: "Window Bar", x: 4, y: 8, w: 14, h: 13, s: 1, p: 2, wf: 92 },
   { id: "W2", z: "Window Bar", x: 20, y: 8, w: 14, h: 13, s: 1, p: 2, wf: 92 },
@@ -10,50 +9,10 @@ var T = [
   { id: "Q2", z: "Quiet Zone", x: 4, y: 56, w: 18, h: 17, s: 2, p: 4, wf: 78 },
   { id: "Q3", z: "Quiet Zone", x: 26, y: 34, w: 18, h: 17, s: 2, p: 3, wf: 74 },
   { id: "Q4", z: "Quiet Zone", x: 26, y: 56, w: 18, h: 17, s: 2, p: 2, wf: 74 },
-  {
-    id: "S1",
-    z: "Social Table",
-    x: 50,
-    y: 34,
-    w: 22,
-    h: 22,
-    s: 6,
-    p: 4,
-    wf: 55,
-  },
-  {
-    id: "S2",
-    z: "Social Table",
-    x: 50,
-    y: 62,
-    w: 22,
-    h: 22,
-    s: 6,
-    p: 3,
-    wf: 55,
-  },
-  {
-    id: "P1",
-    z: "Private Booth",
-    x: 78,
-    y: 8,
-    w: 18,
-    h: 22,
-    s: 4,
-    p: 6,
-    wf: 120,
-  },
-  {
-    id: "P2",
-    z: "Private Booth",
-    x: 78,
-    y: 34,
-    w: 18,
-    h: 22,
-    s: 4,
-    p: 6,
-    wf: 120,
-  },
+  { id: "S1", z: "Social Table", x: 50, y: 34, w: 22, h: 22, s: 6, p: 4, wf: 55 },
+  { id: "S2", z: "Social Table", x: 50, y: 62, w: 22, h: 22, s: 6, p: 3, wf: 55 },
+  { id: "P1", z: "Private Booth", x: 78, y: 8, w: 18, h: 22, s: 4, p: 6, wf: 120 },
+  { id: "P2", z: "Private Booth", x: 78, y: 34, w: 18, h: 22, s: 4, p: 6, wf: 120 },
 ];
 var SUR = {
   "Window Bar": 3000,
@@ -258,6 +217,7 @@ function render() {
     S.stu = this.checked;
     render();
   };
+  // BARU: klik pesan -> tampilkan pop up QRIS (booking dikonfirmasi setelah bayar)
   $("book").onclick = function () {
     var n = $("nm").value.trim();
     if (!n) {
@@ -265,22 +225,68 @@ function render() {
       $("nm").placeholder = "Isi nama dulu ya";
       return;
     }
-    for (var i = S.start; i < end; i++) S.booked[sel.id + i] = 1;
-    S.code = "WFC-" + sel.id + "-" + Math.floor(1000 + Math.random() * 9000);
-    var c = S.code;
-    S.sel = null;
-    render();
-    $("calc").innerHTML =
-      '<div class="ok">✅ Halo ' +
-      n.replace(/[<>&]/g, "") +
-      ", meja " +
-      sel.id +
-      " aman! Kode booking <b>" +
-      c +
-      "</b>. Tunjukkan ke kasir saat tiba.</div>";
-    $("detail").innerHTML =
-      '<h2>📍 Detail Meja</h2><div class="empty">Meja kini berwarna merah di denah.</div>';
+    showQris(sel, n, p, end);
   };
+}
+
+// ===== QRIS (gambar statis qris.png) =====
+var payTimer = null;
+
+function closeQris() {
+  clearInterval(payTimer);
+  var m = $("qm");
+  if (m.hidden) return;
+  m.classList.add("out");
+  setTimeout(function () {
+    m.hidden = true;
+    m.classList.remove("out");
+  }, 200);
+}
+
+function showQris(sel, n, p, end) {
+  $("qInfo").textContent =
+    "Meja " + sel.id + " · " + S.start + ":00 – " + end + ":00";
+  $("qTot").textContent = rp(p.tot);
+
+  var left = 600; // 10 menit
+  clearInterval(payTimer);
+  $("qTimer").textContent = "10:00";
+  payTimer = setInterval(function () {
+    left--;
+    var m = Math.floor(left / 60),
+      s = left % 60;
+    $("qTimer").textContent = m + ":" + (s < 10 ? "0" : "") + s;
+    if (left <= 0) {
+      closeQris();
+      $("calc").innerHTML =
+        '<div class="empty">Waktu pembayaran habis. Silakan pesan ulang.</div>';
+    }
+  }, 1000);
+
+  $("qPaid").onclick = function () {
+    closeQris();
+    finishBooking(sel, n, end);
+  };
+  $("qCancel").onclick = closeQris;
+  $("qm").hidden = false;
+}
+
+function finishBooking(sel, n, end) {
+  for (var i = S.start; i < end; i++) S.booked[sel.id + i] = 1;
+  S.code = "WFC-" + sel.id + "-" + Math.floor(1000 + Math.random() * 9000);
+  var c = S.code;
+  S.sel = null;
+  render();
+  $("calc").innerHTML =
+    '<div class="ok">✅ Halo ' +
+    n.replace(/[<>&]/g, "") +
+    ", meja " +
+    sel.id +
+    " aman! Kode booking <b>" +
+    c +
+    "</b>. Tunjukkan ke kasir saat tiba.</div>";
+  $("detail").innerHTML =
+    '<h2>📍 Detail Meja</h2><div class="empty">Meja kini berwarna merah di denah.</div>';
 }
 
 function opts() {

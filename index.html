@@ -16,6 +16,9 @@
       rel="stylesheet"
     />
     <!-- font -->
+    <!-- aos -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- aos -->
   </head>
   <body>
     <div class="wrap">
@@ -24,7 +27,7 @@
         <button class="ghost" id="theme">🌓 Tema</button>
       </header>
 
-      <section class="hero">
+      <section class="hero" data-aos="fade-up" data-aos-duration="3000">
         <h1>Cek meja, colokan &amp; Wi-Fi sebelum berangkat.</h1>
         <p>
           Pilih jam dan durasi, lihat denah langsung, lalu amankan meja
@@ -38,7 +41,7 @@
       </section>
 
       <div class="grid">
-        <main class="card">
+        <main class="card" data-aos="fade-up" data-aos-duration="2000">
           <h2>Denah Interaktif</h2>
           <div class="filters">
             <div>
@@ -83,13 +86,13 @@
         </main>
 
         <aside class="side">
-          <section class="card" id="detail">
+          <section class="card" id="detail" data-aos="fade-right" data-aos-duration="1500">
             <h2>📍 Detail Meja</h2>
             <div class="empty">
               Ketuk meja hijau di denah untuk melihat fasilitasnya.
             </div>
           </section>
-          <section class="card">
+          <section class="card" data-aos="fade-left" data-aos-duration="1500">
             <h2>💸 Kalkulator Tarif</h2>
             <div id="calc"></div>
           </section>
@@ -97,11 +100,32 @@
       </div>
     </div>
 
-    <div class="footer">
-      <p>&copy; 2023 CAFE?YUK. All rights reserved.</p>
+    <div class="qm" id="qm" hidden>
+      <div class="qbox" data-aos="fade-up" data-aos-duration="2000">
+        <h2>Bayar dengan QRIS</h2>
+        <div id="qInfo" class="qsub"></div>
+        <div class="qr">
+          <img id="qrImg" src="./assets/Qris.jpeg" alt="QRIS" />
+        </div>
+        <div class="qtot" id="qTot"></div>
+        <div class="qsub">
+          Masukkan nominal sesuai total di atas, lalu bayar.
+        </div>
+        <div class="qsub">Selesaikan dalam <b id="qTimer">10:00</b></div>
+        <button class="cta" id="qPaid">Saya sudah bayar</button>
+        <button class="qcancel" id="qCancel">Batal</button>
+      </div>
     </div>
-    
+
+    <div class="footer">
+      <p>&copy; 2026 kelompok four. All rights reserved.</p>
+    </div>
 
     <script src="script.js"></script>
+    <!-- aos -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
   </body>
 </html>

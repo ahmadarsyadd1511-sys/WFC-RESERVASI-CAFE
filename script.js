@@ -137,14 +137,14 @@ function render() {
   var d = $("detail");
   if (!sel) {
     d.innerHTML =
-      '<h2>📍 Detail Meja</h2><div class="empty">Ketuk meja hijau di denah untuk melihat fasilitasnya.</div>';
+      '<h2> <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjx0aXRsZT5jbGlwYm9hcmQtbGlzdDwvdGl0bGU+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YWI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiI+PHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iNCIgeD0iOCIgeT0iMiIgcng9IjEiIHJ5PSIxIi8+PHBhdGggZD0iTTE2IDRoMmEyIDIgMCAwIDEgMiAydjE0YTIgMiAwIDAgMS0yIDJINmEyIDIgMCAwIDEtMi0yVjZhMiAyIDAgMCAxIDItMmgybTQgN2g0bS00IDVoNG0tOC01aC4wMU04IDE2aC4wMSIvPjwvZz48L3N2Zz4=" alt="clipboard-list" width="24" height="24" /> Detail Meja</h2><div class="empty">Ketuk meja hijau di denah untuk melihat fasilitasnya.</div>';
     $("calc").innerHTML =
       '<div class="empty">Pilih meja dulu untuk melihat estimasi tarif.</div>';
     return;
   }
   var lvl = sel.wf >= 100 ? "Sangat cepat" : sel.wf >= 70 ? "Cepat" : "Cukup";
   d.innerHTML =
-    "<h2>📍 Meja " +
+    '<h2> <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjx0aXRsZT5jbGlwYm9hcmQtbGlzdDwvdGl0bGU+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YWI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiI+PHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iNCIgeD0iOCIgeT0iMiIgcng9IjEiIHJ5PSIxIi8+PHBhdGggZD0iTTE2IDRoMmEyIDIgMCAwIDEgMiAydjE0YTIgMiAwIDAgMS0yIDJINmEyIDIgMCAwIDEtMi0yVjZhMiAyIDAgMCAxIDItMmgybTQgN2g0bS00IDVoNG0tOC01aC4wMU04IDE2aC4wMSIvPjwvZz48L3N2Zz4=" alt="clipboard-list" width="24" height="24" /> Meja ' +
     sel.id +
     " · " +
     sel.z +
@@ -202,7 +202,7 @@ function render() {
       '<div class="tag">Hemat ' +
       rp(p.per - p.b - p.sur) +
       " dibanding bayar per jam</div>";
-  if (S.dur >= 3) h += '<div class="tag">🎁 Gratis 1 minuman</div>';
+  if (S.dur >= 3) h += '<div class="tag"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjx0aXRsZT5jb2ZmZWU8L3RpdGxlPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2FiNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xMSA3YzQuNDE4IDAgOCAuODk1IDggMnMtMy41ODIgMi04IDJzLTgtLjg5NS04LTJjMC0uMzU3LjM3NS0uNjkzIDEuMDMzLS45ODQiLz48cGF0aCBkPSJNMyA5djkuMzQzYzAgMS4wNjEuNDQgMi4wOCAxLjQwOSAyLjUxM0M1LjYyNCAyMS4zOTkgNy43MTEgMjIgMTEgMjJzNS4zNzctLjYwMSA2LjU5MS0xLjE0NGMuOTY4LS40MzMgMS40MDktMS40NTIgMS40MDktMi41MTNWOW0wIDFhMyAzIDAgMCAxIDMgM3YwYTMgMyAwIDAgMS0zIDN2ME03IDN2NG00LTV2Mm00IDB2MyIvPjwvZz48L3N2Zz4=" alt="coffee" width="20" height="20" /> Gratis 1 minuman</div>';
   h +=
     '<input type="text" id="nm" placeholder="Nama pemesan" style="margin-top:10px"><button class="cta" id="book">Pesan Meja ' +
     sel.id +
@@ -286,7 +286,7 @@ function finishBooking(sel, n, end) {
     c +
     "</b>. Tunjukkan ke kasir saat tiba.</div>";
   $("detail").innerHTML =
-    '<h2>📍 Detail Meja</h2><div class="empty">Meja kini berwarna merah di denah.</div>';
+    '<h2><img src="https://api.iconify.design/lucide:clipboard-list.svg" alt="clipboard-list" width="24" height="24" /> Detail Meja</h2><div class="empty">Meja kini berwarna merah di denah.</div>';
 }
 
 function opts() {

@@ -32,7 +32,7 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1220;
+  --bg: black;
   --card: #181c30;
   --tx: #eef0ff;
   --mu: #9aa0c3;
@@ -87,9 +87,10 @@ button {
 .ghost {
   background: var(--card);
   color: var(--tx);
-  border: 1px solid var(--bd);
+  border: 2px solid var(--bd);
   border-radius: 99px;
   padding: 6px 14px;
+  border-color:#6d4aff
 }
 .hero {
   background: linear-gradient(135deg, #6d4aff, #ff7ab6);
@@ -144,6 +145,9 @@ button {
 .card h2 {
   margin: 0 0 12px;
   font-size: 16px;
+  text-align: center;
+  display:flex;
+  gap:5px;
 }
 .filters {
   display: grid;
@@ -228,13 +232,14 @@ input[type="range"] {
   font-size: 20px;
 }
 .t.free:hover {
-  transform: scale(1.05);
+  transform: scale(1.05); 
 }
 .t.dim {
   opacity: 0.28;
 }
-.t.sel {
-  box-shadow: 0 0 0 4px var(--ac);
+.t.sel { 
+  /* blok di pilih atau dihover */
+  box-shadow: 0 0 0 3px var(--ac);
   transform: scale(1.06);
   z-index: 2;
 }
@@ -383,14 +388,16 @@ input[type="range"] {
   font-size: 14px;
 }
 .tag {
-  display: inline-block;
+  display: inline-flex;
   background: var(--freebg);
   color: var(--tx);
   border-radius: 8px;
   padding: 2px 8px;
-  font-size: 12px;
+  font-size: 16px;
   margin-top: 6px;
+  gap:6px;
 }
+
 .chk {
   display: flex;
   gap: 8px;
